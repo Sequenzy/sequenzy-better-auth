@@ -1,6 +1,6 @@
 {
   "name": "@sequenzy/better-auth",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Better Auth plugin for Sequenzy - automatically sync your users with your email marketing",
   "author": "Sequenzy",
   "license": "MIT",
@@ -45,16 +45,17 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "lint": "eslint src/",
+    "test": "bun test",
     "type-check": "tsc --noEmit",
     "prepublishOnly": "bun run build"
   },
   "peerDependencies": {
-    "better-auth": ">=1.0.0",
+    "better-auth": ">=1.4.8",
     "sequenzy": ">=0.6.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "better-auth": "^1.4.1",
+    "better-auth": "^1.4.8",
     "sequenzy": "^0.6.0",
     "tsup": "^8.4.0",
     "typescript": "^5.8.3"
