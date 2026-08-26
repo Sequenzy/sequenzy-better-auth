@@ -217,10 +217,11 @@ export const sequenzy = (options: SequenzyPluginOptions) => {
 
             const user = newSession.user;
 
-            // Sync user to Sequenzy in the background
-            syncUserToSequenzy(client, options, user).catch(() => {
-              // Already handled in syncUserToSequenzy
-            });
+            // Defer the sync when the host provides a background-task handler;
+            // otherwise await it so request-scoped runtimes cannot drop it.
+            await ctx.context.runInBackgroundOrAwait(
+              syncUserToSequenzy(client, options, user)
+            );
           }),
         },
       ],

@@ -51,6 +51,32 @@ export const authClient = createAuthClient({
 
 That's it! New users will now be automatically synced to Sequenzy.
 
+### Cloudflare Workers
+
+The plugin uses Better Auth's background-task lifecycle. In a Cloudflare
+Worker, connect Better Auth's background-task handler to the request's
+`ExecutionContext.waitUntil()`:
+
+```ts
+const createAuth = (ctx: ExecutionContext) => betterAuth({
+  // ... your auth config
+  advanced: {
+    backgroundTasks: {
+      handler: (promise) => ctx.waitUntil(promise),
+    },
+  },
+  plugins: [
+    sequenzy({
+      apiKey: proces...EY!,
+    }),
+  ],
+});
+```
+
+Here, `ctx` is the Cloudflare `ExecutionContext` for the current request. If no
+background-task handler is configured, the plugin awaits subscriber sync before
+the authentication request completes so request-scoped runtimes cannot drop it.
+
 ## Configuration Options
 
 ```ts
@@ -160,7 +186,7 @@ This package is fully typed. The plugin options and callbacks are strongly typed
 
 ## Requirements
 
-- Better Auth >= 1.0.0
+- Better Auth >= 1.4.8
 - A Sequenzy account with an API key
 
 ## Getting Your API Key

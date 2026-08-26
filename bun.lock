@@ -6,13 +6,13 @@
       "name": "@sequenzy/better-auth",
       "devDependencies": {
         "@types/bun": "latest",
-        "better-auth": "^1.4.1",
+        "better-auth": "^1.4.8",
         "sequenzy": "^0.6.0",
         "tsup": "^8.4.0",
         "typescript": "^5.8.3",
       },
       "peerDependencies": {
-        "better-auth": ">=1.0.0",
+        "better-auth": ">=1.4.8",
         "sequenzy": ">=0.6.0",
       },
     },
